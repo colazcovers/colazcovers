@@ -4,13 +4,13 @@
   <meta charset="UTF-8">
   <meta name="viewport" content="width=device-width, initial-scale=1.0">
   <meta name="theme-color" content="#FFD700">
-  <meta name="description" content="ColazCovers - The ultimate guitar app with 500+ pop, country & pop-rock songs (2000-2020), full lyrics and chord charts, guitar tuner, chord recognition and course.">
+  <meta name="description" content="ColazCovers - Web app with 500+ pop, country & pop-rock songs (2000-2020), full lyrics and chord charts, guitar tuner, chord recognition and course.">
   <meta name="apple-mobile-web-app-capable" content="yes">
   <meta name="apple-mobile-web-app-status-bar-style" content="black-translucent">
   <meta name="apple-mobile-web-app-title" content="ColazCovers">
   <link rel="manifest" href="manifest.json">
   <link rel="apple-touch-icon" href="../assets/images/background.svg">
-  <title>ColazCovers - Download the Guitar App</title>
+  <title>ColazCovers - Web App</title>
   <style>
     :root {
       --gold: #FFD700;
@@ -37,7 +37,7 @@
     }
 
     .logo {
-      font-size: 48px;
+      font-size: 56px;
       font-weight: bold;
       color: var(--gold);
       margin-bottom: 8px;
@@ -46,89 +46,65 @@
     .tagline {
       font-size: 16px;
       color: var(--muted);
-      margin-bottom: 40px;
+      margin-bottom: 30px;
     }
 
     .hero-text {
       font-size: 16px;
       color: var(--muted);
-      max-width: 400px;
+      max-width: 420px;
       margin-bottom: 40px;
     }
 
-    .instructions-box {
-      background: var(--surface);
-      border: 1px solid rgba(255, 215, 0, 0.15);
+    .app-link {
+      display: inline-block;
+      padding: 20px 60px;
+      background: var(--gold);
+      color: #000;
+      border: none;
       border-radius: 16px;
-      padding: 24px;
-      width: 100%;
-      max-width: 400px;
-      text-align: left;
-    }
-
-    .device-selector {
-      display: flex;
-      gap: 8px;
+      font-size: 20px;
+      font-weight: 700;
+      text-decoration: none;
+      transition: background 0.2s, transform 0.2s;
       margin-bottom: 20px;
-      flex-wrap: wrap;
     }
 
-    .device-btn {
-      padding: 8px 16px;
-      background: rgba(255, 215, 0, 0.1);
-      border: 1px solid var(--gold);
-      border-radius: 8px;
-      color: var(--gold);
+    .app-link:hover {
+      background: #fff;
+      transform: scale(1.03);
+    }
+
+    .app-link:active {
+      transform: scale(0.97);
+    }
+
+    .install-note {
+      margin-top: 16px;
+      padding: 16px;
+      background: rgba(255, 215, 0, 0.05);
+      border: 1px solid rgba(255, 215, 0, 0.1);
+      border-radius: 12px;
       font-size: 13px;
-      font-weight: 600;
-      cursor: pointer;
-      transition: all 0.2s;
-    }
-
-    .device-btn:hover {
-      background: var(--gold);
-      color: #000;
-    }
-
-    .device-btn.active {
-      background: var(--gold);
-      color: #000;
-    }
-
-    .step-group {
-      display: none;
-    }
-
-    .step-group.active {
-      display: block;
-    }
-
-    .step {
-      margin-bottom: 14px;
+      color: var(--muted);
+      max-width: 420px;
+      text-align: left;
       line-height: 1.6;
     }
 
-    .step-number {
-      display: inline-block;
-      width: 24px;
-      height: 24px;
-      background: var(--gold);
-      color: #000;
-      border-radius: 50%;
-      text-align: center;
-      line-height: 24px;
-      font-weight: bold;
-      margin-right: 10px;
+    .install-note h4 {
+      color: var(--gold);
+      font-size: 14px;
+      margin-bottom: 8px;
     }
 
-    .note {
-      margin-top: 16px;
-      padding: 12px;
-      background: rgba(255, 215, 0, 0.05);
-      border: 1px solid rgba(255, 215, 0, 0.1);
-      border-radius: 10px;
-      font-size: 12px;
-      color: var(--muted);
+    .install-note ol {
+      margin-left: 20px;
+      color: var(--text);
+    }
+
+    .install-note li {
+      margin-bottom: 6px;
     }
 
     .features {
@@ -136,7 +112,7 @@
       gap: 10px;
       flex-wrap: wrap;
       justify-content: center;
-      max-width: 400px;
+      max-width: 420px;
       margin-bottom: 40px;
     }
 
@@ -161,109 +137,21 @@
 <body>
 
   <div class="logo">colazcovers</div>
-  <div class="tagline">Guitar App • 500+ Songs • Free Download</div>
+  <div class="tagline">Guitar Web App • 500+ Songs • Free</div>
 
   <p class="hero-text">The ultimate guitar app with 500+ pop, country &amp; pop-rock songs (2000-2020), full lyrics, chord charts, tuner and course.</p>
 
-  <div class="instructions-box">
-    <div class="device-selector">
-      <button class="device-btn active" onclick="showDevice('ios')">iPhone / iPad</button>
-      <button class="device-btn" onclick="showDevice('android')">Android</button>
-      <button class="device-btn" onclick="showDevice('windows')">Windows PC</button>
-      <button class="device-btn" onclick="showDevice('mac')">Mac</button>
-    </div>
+  <a href="https://colazcovers.github.io/colazcovers/" class="app-link" onclick="openApp(); return false;">Open Web App</a>
 
-    <div id="step-ios" class="step-group active">
-      <div class="step">
-        <span class="step-number">1</span>
-        Open <b>Safari</b> (niet Chrome!)
-      </div>
-      <div class="step">
-        <span class="step-number">2</span>
-        Ga naar: <b>colazcovers.github.io/colazcovers</b>
-      </div>
-      <div class="step">
-        <span class="step-number">3</span>
-        Tik op de <b>Share-knop</b> (vierkantje met pijl omhoog ↑ onderin)
-      </div>
-      <div class="step">
-        <span class="step-number">4</span>
-        Schuif naar beneden en tik <b>"Voeg toe aan scherm"</b>
-      </div>
-      <div class="step">
-        <span class="step-number">5</span>
-        Tik op <b>Toevoegen</b>
-      </div>
-    </div>
-
-    <div id="step-android" class="step-group">
-      <div class="step">
-        <span class="step-number">1</span>
-        Open <b>Chrome</b>
-      </div>
-      <div class="step">
-        <span class="step-number">2</span>
-        Ga naar: <b>colazcovers.github.io/colazcovers</b>
-      </div>
-      <div class="step">
-        <span class="step-number">3</span>
-        Tik op de <b>⋮ knop</b> (drie puntjes rechtsboven)
-      </div>
-      <div class="step">
-        <span class="step-number">4</span>
-        Tik <b>"Voeg toe aan startscherm"</b> of <b>"Installeer app"</b>
-      </div>
-      <div class="step">
-        <span class="step-number">5</span>
-        Bevestig de installatie
-      </div>
-    </div>
-
-    <div id="step-windows" class="step-group">
-      <div class="step">
-        <span class="step-number">1</span>
-        Open <b>Chrome</b> of <b>Edge</b>
-      </div>
-      <div class="step">
-        <span class="step-number">2</span>
-        Ga naar: <b>colazcovers.github.io/colazcovers</b>
-      </div>
-      <div class="step">
-        <span class="step-number">3</span>
-        Kijk rechts in de adresbalk naar het <b>install-pictogram</b> (📥 of "App installeren")
-      </div>
-      <div class="step">
-        <span class="step-number">4</span>
-        Klik erop en kies <b>Install</b>
-      </div>
-      <div class="step">
-        <span class="step-number">5</span>
-        ColazCovers staat nu in je <b>Startmenu</b>
-      </div>
-    </div>
-
-    <div id="step-mac" class="step-group">
-      <div class="step">
-        <span class="step-number">1</span>
-        Open <b>Chrome</b> of <b>Safari</b>
-      </div>
-      <div class="step">
-        <span class="step-number">2</span>
-        Ga naar: <b>colazcovers.github.io/colazcovers</b>
-      </div>
-      <div class="step">
-        <span class="step-number">3</span>
-        Klik op het <b>install-pictogram</b> in de adresbalk
-      </div>
-      <div class="step">
-        <span class="step-number">4</span>
-        Bevestig de installatie
-      </div>
-    </div>
-
-    <div class="note">
-      <b>Let op:</b> Er komt geen .exe of .apk bestand te downloaden. ColazCovers installeert als een app-icoon op je scherm. Dit is de gratis manier zonder App Store of Google Play.
-    </div>
+  <div class="install-note">
+    <h4>How to install the web app on your device:</h4>
+    <ol>
+      <li><b>iPhone/iPad:</b> Safari → Share (↑) → "Add to Home Screen"</li>
+      <li><b>Android:</b> Chrome → ⋮ → "Add to Home Screen" or "Install app"</li>
+      <li><b>Windows:</b> Chrome/Edge → install icon in address bar</li>
+      <li><b>Mac:</b> Chrome/Safari → install icon in address bar</li>
+    </ol>
+    <p style="margin-top:8px;font-size:12px;color:var(--muted);">After installing, open it like a normal app from your home screen.</p>
   </div>
 
   <div class="features">
@@ -280,19 +168,20 @@
   </footer>
 
   <script>
-    function showDevice(device) {
-      // Update buttons
-      document.querySelectorAll('.device-btn').forEach(btn => btn.classList.remove('active'));
-      event.target.classList.add('active');
+    let deferredPrompt;
 
-      // Hide all step groups
-      document.querySelectorAll('.step-group').forEach(group => group.classList.remove('active'));
+    window.addEventListener('beforeinstallprompt', (e) => {
+      e.preventDefault();
+      deferredPrompt = e;
+    });
 
-      // Show selected
-      document.getElementById('step-' + device).classList.add('active');
+    function openApp() {
+      // If a PWA is installed, it opens standalone.
+      // Otherwise just open the web app URL.
+      window.open('https://colazcovers.github.io/colazcovers/', '_blank');
     }
 
-    // Register Service Worker
+    // Register Service Worker for PWA installability
     if ('serviceWorker' in navigator) {
       window.addEventListener('load', () => {
         navigator.serviceWorker.register('./sw.js')
