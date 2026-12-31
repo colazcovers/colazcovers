@@ -36,8 +36,6 @@
       padding: 20px;
     }
 
-    a { text-decoration: none; }
-
     .logo {
       font-size: 48px;
       font-weight: bold;
@@ -55,85 +53,87 @@
       font-size: 16px;
       color: var(--muted);
       max-width: 400px;
-      margin-bottom: 32px;
-    }
-
-    .download-section {
-      width: 100%;
-      max-width: 400px;
       margin-bottom: 40px;
     }
 
-    .download-card {
+    .instructions-box {
       background: var(--surface);
       border: 1px solid rgba(255, 215, 0, 0.15);
       border-radius: 16px;
       padding: 24px;
-      margin-bottom: 16px;
-      transition: border-color 0.2s;
-    }
-
-    .download-card:hover { border-color: var(--gold); }
-
-    .download-card h3 {
-      font-size: 18px;
-      color: var(--gold);
-      margin-bottom: 8px;
-    }
-
-    .download-card p {
-      font-size: 13px;
-      color: var(--muted);
-      margin-bottom: 16px;
-    }
-
-    .download-btn {
       width: 100%;
-      padding: 16px;
+      max-width: 400px;
+      text-align: left;
+    }
+
+    .device-selector {
+      display: flex;
+      gap: 8px;
+      margin-bottom: 20px;
+      flex-wrap: wrap;
+    }
+
+    .device-btn {
+      padding: 8px 16px;
+      background: rgba(255, 215, 0, 0.1);
+      border: 1px solid var(--gold);
+      border-radius: 8px;
+      color: var(--gold);
+      font-size: 13px;
+      font-weight: 600;
+      cursor: pointer;
+      transition: all 0.2s;
+    }
+
+    .device-btn:hover {
       background: var(--gold);
       color: #000;
-      border: none;
-      border-radius: 12px;
-      font-size: 16px;
-      font-weight: 700;
-      cursor: pointer;
-      transition: background 0.2s;
+    }
+
+    .device-btn.active {
+      background: var(--gold);
+      color: #000;
+    }
+
+    .step-group {
+      display: none;
+    }
+
+    .step-group.active {
       display: block;
     }
 
-    .download-btn:hover { background: #fff; }
-    .download-btn:active { transform: scale(0.98); }
-
-    .install-instructions {
-      margin-top: 16px;
-      padding: 16px;
-      background: rgba(255, 215, 0, 0.05);
-      border: 1px solid rgba(255, 215, 0, 0.1);
-      border-radius: 12px;
-      font-size: 13px;
-      color: var(--muted);
-      text-align: left;
+    .step {
+      margin-bottom: 14px;
       line-height: 1.6;
     }
 
-    .install-instructions h4 {
-      color: var(--gold);
-      font-size: 14px;
-      margin-bottom: 8px;
+    .step-number {
+      display: inline-block;
+      width: 24px;
+      height: 24px;
+      background: var(--gold);
+      color: #000;
+      border-radius: 50%;
+      text-align: center;
+      line-height: 24px;
+      font-weight: bold;
+      margin-right: 10px;
     }
 
-    .install-instructions ol {
-      margin-left: 20px;
-      color: var(--text);
-    }
-
-    .install-instructions li {
-      margin-bottom: 6px;
+    .note {
+      margin-top: 16px;
+      padding: 12px;
+      background: rgba(255, 215, 0, 0.05);
+      border: 1px solid rgba(255, 215, 0, 0.1);
+      border-radius: 10px;
+      font-size: 12px;
+      color: var(--muted);
     }
 
     .features {
       display: flex;
-      gap: 12px;
+      gap: 10px;
       flex-wrap: wrap;
       justify-content: center;
       max-width: 400px;
@@ -165,12 +165,104 @@
 
   <p class="hero-text">The ultimate guitar app with 500+ pop, country &amp; pop-rock songs (2000-2020), full lyrics, chord charts, tuner and course.</p>
 
-  <div class="download-section">
-    <div class="download-card">
-      <h3>📥 Install App</h3>
-      <p>Choose your device for install instructions.</p>
-      <button class="download-btn" onclick="showInstructions()">Show Install Instructions</button>
-      <div id="instructions" class="install-instructions" style="display:none;"></div>
+  <div class="instructions-box">
+    <div class="device-selector">
+      <button class="device-btn active" onclick="showDevice('ios')">iPhone / iPad</button>
+      <button class="device-btn" onclick="showDevice('android')">Android</button>
+      <button class="device-btn" onclick="showDevice('windows')">Windows PC</button>
+      <button class="device-btn" onclick="showDevice('mac')">Mac</button>
+    </div>
+
+    <div id="step-ios" class="step-group active">
+      <div class="step">
+        <span class="step-number">1</span>
+        Open <b>Safari</b> (niet Chrome!)
+      </div>
+      <div class="step">
+        <span class="step-number">2</span>
+        Ga naar: <b>colazcovers.github.io/colazcovers</b>
+      </div>
+      <div class="step">
+        <span class="step-number">3</span>
+        Tik op de <b>Share-knop</b> (vierkantje met pijl omhoog ↑ onderin)
+      </div>
+      <div class="step">
+        <span class="step-number">4</span>
+        Schuif naar beneden en tik <b>"Voeg toe aan scherm"</b>
+      </div>
+      <div class="step">
+        <span class="step-number">5</span>
+        Tik op <b>Toevoegen</b>
+      </div>
+    </div>
+
+    <div id="step-android" class="step-group">
+      <div class="step">
+        <span class="step-number">1</span>
+        Open <b>Chrome</b>
+      </div>
+      <div class="step">
+        <span class="step-number">2</span>
+        Ga naar: <b>colazcovers.github.io/colazcovers</b>
+      </div>
+      <div class="step">
+        <span class="step-number">3</span>
+        Tik op de <b>⋮ knop</b> (drie puntjes rechtsboven)
+      </div>
+      <div class="step">
+        <span class="step-number">4</span>
+        Tik <b>"Voeg toe aan startscherm"</b> of <b>"Installeer app"</b>
+      </div>
+      <div class="step">
+        <span class="step-number">5</span>
+        Bevestig de installatie
+      </div>
+    </div>
+
+    <div id="step-windows" class="step-group">
+      <div class="step">
+        <span class="step-number">1</span>
+        Open <b>Chrome</b> of <b>Edge</b>
+      </div>
+      <div class="step">
+        <span class="step-number">2</span>
+        Ga naar: <b>colazcovers.github.io/colazcovers</b>
+      </div>
+      <div class="step">
+        <span class="step-number">3</span>
+        Kijk rechts in de adresbalk naar het <b>install-pictogram</b> (📥 of "App installeren")
+      </div>
+      <div class="step">
+        <span class="step-number">4</span>
+        Klik erop en kies <b>Install</b>
+      </div>
+      <div class="step">
+        <span class="step-number">5</span>
+        ColazCovers staat nu in je <b>Startmenu</b>
+      </div>
+    </div>
+
+    <div id="step-mac" class="step-group">
+      <div class="step">
+        <span class="step-number">1</span>
+        Open <b>Chrome</b> of <b>Safari</b>
+      </div>
+      <div class="step">
+        <span class="step-number">2</span>
+        Ga naar: <b>colazcovers.github.io/colazcovers</b>
+      </div>
+      <div class="step">
+        <span class="step-number">3</span>
+        Klik op het <b>install-pictogram</b> in de adresbalk
+      </div>
+      <div class="step">
+        <span class="step-number">4</span>
+        Bevestig de installatie
+      </div>
+    </div>
+
+    <div class="note">
+      <b>Let op:</b> Er komt geen .exe of .apk bestand te downloaden. ColazCovers installeert als een app-icoon op je scherm. Dit is de gratis manier zonder App Store of Google Play.
     </div>
   </div>
 
@@ -188,89 +280,16 @@
   </footer>
 
   <script>
-    function detectDevice() {
-      const ua = navigator.userAgent;
-      if (/iPad|iPhone|iPod/.test(ua)) return 'ios';
-      if (/Android/.test(ua)) return 'android';
-      if (/Windows/.test(ua)) return 'windows';
-      if (/Macintosh|Mac OS X/.test(ua)) return 'mac';
-      return 'other';
-    }
+    function showDevice(device) {
+      // Update buttons
+      document.querySelectorAll('.device-btn').forEach(btn => btn.classList.remove('active'));
+      event.target.classList.add('active');
 
-    function showInstructions() {
-      const device = detectDevice();
-      const box = document.getElementById('instructions');
-      const btn = document.querySelector('.download-btn');
+      // Hide all step groups
+      document.querySelectorAll('.step-group').forEach(group => group.classList.remove('active'));
 
-      let html = '';
-
-      if (device === 'ios') {
-        html = `
-          <h4>iPhone / iPad</h4>
-          <ol>
-            <li>Open <b>Safari</b> (not Chrome)</li>
-            <li>Go to <b>colazcovers.github.io/colazcovers</b></li>
-            <li>Tap the <b>Share button</b> (square with ↑ arrow at bottom)</li>
-            <li>Scroll down and tap <b>"Add to Home Screen"</b></li>
-            <li>Tap <b>Add</b></li>
-          </ol>
-          <p style="margin-top:8px;color:var(--muted);font-size:12px;">The app icon will appear on your home screen.</p>
-        `;
-        btn.textContent = '✅ iOS Instructions';
-      } else if (device === 'android') {
-        html = `
-          <h4>Android</h4>
-          <ol>
-            <li>Open <b>Chrome</b></li>
-            <li>Go to <b>colazcovers.github.io/colazcovers</b></li>
-            <li>Tap the <b>⋮ menu</b> (three dots top right)</li>
-            <li>Tap <b>"Add to Home Screen"</b> or <b>"Install app"</b></li>
-            <li>Confirm installation</li>
-          </ol>
-          <p style="margin-top:8px;color:var(--muted);font-size:12px;">The app icon will appear on your home screen.</p>
-        `;
-        btn.textContent = '✅ Android Instructions';
-      } else if (device === 'windows') {
-        html = `
-          <h4>Windows PC</h4>
-          <ol>
-            <li>Open <b>Chrome</b> or <b>Edge</b></li>
-            <li>Go to <b>colazcovers.github.io/colazcovers</b></li>
-            <li>Look for the <b>install icon</b> (📥 or "Install app") in the address bar</li>
-            <li>Click it and select <b>Install</b></li>
-            <li>Or press <b>F12</b> → <b>Application</b> tab → <b>Manifest</b> → <b>Install</b></li>
-          </ol>
-          <p style="margin-top:8px;color:var(--muted);font-size:12px;">ColazCovers will appear in your Start menu.</p>
-        `;
-        btn.textContent = '✅ Windows Instructions';
-      } else if (device === 'mac') {
-        html = `
-          <h4>Mac</h4>
-          <ol>
-            <li>Open <b>Chrome</b> or <b>Safari</b></li>
-            <li>Go to <b>colazcovers.github.io/colazcovers</b></li>
-            <li>Click the <b>install icon</b> in the address bar</li>
-            <li>Confirm installation</li>
-          </ol>
-          <p style="margin-top:8px;color:var(--muted);font-size:12px;">ColazCovers will appear in your Applications folder.</p>
-        `;
-        btn.textContent = '✅ Mac Instructions';
-      } else {
-        html = `
-          <h4>General Instructions</h4>
-          <ol>
-            <li>Open <b>Chrome</b> or <b>Edge</b></li>
-            <li>Go to <b>colazcovers.github.io/colazcovers</b></li>
-            <li>Click the install icon in the address bar (if visible)</li>
-            <li>Or use the browser menu to add to home screen</li>
-          </ol>
-        `;
-        btn.textContent = '✅ Instructions';
-      }
-
-      box.innerHTML = html;
-      box.style.display = 'block';
-      box.scrollIntoView({ behavior: 'smooth', block: 'nearest' });
+      // Show selected
+      document.getElementById('step-' + device).classList.add('active');
     }
 
     // Register Service Worker
