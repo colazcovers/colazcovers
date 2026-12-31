@@ -32,12 +32,6 @@
 
     a { text-decoration: none; color: var(--gold); }
 
-    /* ===== App Container ===== */
-    #app {
-      display: none;
-      min-height: 100vh;
-    }
-
     /* ===== Install Screen ===== */
     .install-screen {
       min-height: 100vh;
@@ -81,7 +75,7 @@
       font-weight: 700;
       cursor: pointer;
       transition: background 0.2s, transform 0.2s;
-      margin-bottom: 64px;
+      margin-bottom: 40px;
     }
 
     .install-btn:hover { background: #fff; transform: scale(1.02); }
@@ -98,7 +92,7 @@
       flex-wrap: wrap;
       justify-content: center;
       max-width: 560px;
-      margin-bottom: 64px;
+      margin-bottom: 40px;
     }
 
     .feature-pill {
@@ -116,6 +110,101 @@
       font-size: 12px;
       margin-top: auto;
       padding-top: 40px;
+    }
+
+    /* ===== Install Instructions Overlay ===== */
+    .install-overlay {
+      display: none;
+      position: fixed;
+      top: 0; left: 0; width: 100%; height: 100%;
+      background: rgba(0,0,0,0.9);
+      z-index: 100;
+      backdrop-filter: blur(8px);
+    }
+
+    .install-modal {
+      background: var(--surface);
+      border: 1px solid rgba(255, 215, 0, 0.2);
+      border-radius: 20px;
+      padding: 32px;
+      max-width: 400px;
+      margin: 40px auto;
+      position: relative;
+    }
+
+    .install-modal h2 {
+      font-size: 24px;
+      color: var(--gold);
+      margin-bottom: 8px;
+    }
+
+    .install-modal p {
+      font-size: 14px;
+      color: var(--muted);
+      margin-bottom: 24px;
+    }
+
+    .install-steps {
+      text-align: left;
+      margin-bottom: 24px;
+    }
+
+    .install-steps ol {
+      padding-left: 20px;
+    }
+
+    .install-steps li {
+      margin-bottom: 10px;
+      color: var(--text);
+      font-size: 15px;
+      line-height: 1.5;
+    }
+
+    .install-steps li b {
+      color: var(--gold);
+    }
+
+    .install-close {
+      background: var(--gold);
+      color: #000;
+      border: none;
+      border-radius: 12px;
+      padding: 12px 24px;
+      font-size: 16px;
+      font-weight: 700;
+      cursor: pointer;
+      width: 100%;
+    }
+
+    .install-close:hover { background: #fff; }
+
+    .install-device {
+      display: flex;
+      gap: 10px;
+      justify-content: center;
+      margin-bottom: 20px;
+    }
+
+    .install-device button {
+      padding: 8px 16px;
+      background: rgba(255, 215, 0, 0.1);
+      border: 1px solid var(--gold);
+      border-radius: 8px;
+      color: var(--gold);
+      font-size: 13px;
+      font-weight: 600;
+      cursor: pointer;
+    }
+
+    .install-device button.active {
+      background: var(--gold);
+      color: #000;
+    }
+
+    /* ===== App Container ===== */
+    #app {
+      display: none;
+      min-height: 100vh;
     }
 
     /* ===== App Header ===== */
@@ -223,15 +312,6 @@
       font-weight: 600;
     }
 
-    .progress-dot {
-      width: 6px;
-      height: 6px;
-      background: #4CAF50;
-      border-radius: 50%;
-      display: inline-block;
-      margin-left: 6px;
-    }
-
     /* ===== Song Detail ===== */
     .song-detail-header {
       padding: 16px 20px;
@@ -326,10 +406,7 @@
       cursor: pointer;
     }
 
-    .tuner-btn.listening {
-      background: #4CAF50;
-      color: #fff;
-    }
+    .tuner-btn.listening { background: #4CAF50; color: #fff; }
 
     .tuner-info {
       margin-top: 40px;
@@ -375,7 +452,7 @@
       width: 100%;
     }
 
-    /* ===== User/Settings ===== */
+    /* ===== User ===== */
     .user-screen {
       padding: 24px 20px;
     }
@@ -438,7 +515,6 @@
       pointer-events: none;
     }
 
-    /* ===== Mobile responsive ===== */
     @media (max-width: 480px) {
       .tuner-note { font-size: 56px; }
     }
@@ -465,6 +541,67 @@
     <footer>
       <p>&copy; 2026 ColazCovers. All rights reserved.</p>
     </footer>
+  </div>
+
+  <!-- ===== Install Instructions Modal ===== -->
+  <div id="installOverlay" class="install-overlay">
+    <div class="install-modal">
+      <div class="install-device">
+        <button class="install-device-btn active" onclick="showDeviceSteps('ios')">iPhone / iPad</button>
+        <button class="install-device-btn" onclick="showDeviceSteps('android')">Android</button>
+        <button class="install-device-btn" onclick="showDeviceSteps('windows')">Windows</button>
+        <button class="install-device-btn" onclick="showDeviceSteps('mac')">Mac</button>
+      </div>
+
+      <div id="steps-ios" class="install-steps active">
+        <h2>iPhone / iPad</h2>
+        <p>ColazCovers installeert via Safari:</p>
+        <ol>
+          <li>Open <b>Safari</b> (niet Chrome)</li>
+          <li>Ga naar: <b>colazcovers.github.io/colazcovers</b></li>
+          <li>Tik op de <b>Share-knop</b> (vierkantje met pijl omhoog ↑ onderin)</li>
+          <li>Schuif naar beneden en tik <b>"Voeg toe aan scherm"</b></li>
+          <li>Tik op <b>Toevoegen</b></li>
+        </ol>
+      </div>
+
+      <div id="steps-android" class="install-steps">
+        <h2>Android</h2>
+        <p>ColazCovers installeert via Chrome:</p>
+        <ol>
+          <li>Open <b>Chrome</b></li>
+          <li>Ga naar: <b>colazcovers.github.io/colazcovers</b></li>
+          <li>Tik op de <b>⋮ knop</b> (drie puntjes rechtsboven)</li>
+          <li>Tik <b>"Voeg toe aan startscherm"</b> of <b>"Installeer app"</b></li>
+          <li>Bevestig de installatie</li>
+        </ol>
+      </div>
+
+      <div id="steps-windows" class="install-steps">
+        <h2>Windows PC</h2>
+        <p>ColazCovers installeert via Chrome of Edge:</p>
+        <ol>
+          <li>Open <b>Chrome</b> of <b>Edge</b></li>
+          <li>Ga naar: <b>colazcovers.github.io/colazcovers</b></li>
+          <li>Kijk rechts in de adresbalk naar het <b>install-pictogram</b> (📥 of "App installeren")</li>
+          <li>Klik erop en kies <b>Install</b></li>
+          <li>ColazCovers staat nu in je <b>Startmenu</b></li>
+        </ol>
+      </div>
+
+      <div id="steps-mac" class="install-steps">
+        <h2>Mac</h2>
+        <p>ColazCovers installeert via Chrome of Safari:</p>
+        <ol>
+          <li>Open <b>Chrome</b> of <b>Safari</b></li>
+          <li>Ga naar: <b>colazcovers.github.io/colazcovers</b></li>
+          <li>Klik op het <b>install-pictogram</b> in de adresbalk</li>
+          <li>Bevestig de installatie</li>
+        </ol>
+      </div>
+
+      <button class="install-close" onclick="closeInstallModal()">Ik snap het</button>
+    </div>
   </div>
 
   <!-- ===== App Screen ===== -->
@@ -502,7 +639,7 @@
       <div class="songs-list" id="allSongsList"></div>
     </div>
 
-    <!-- Song Detail (hidden by default) -->
+    <!-- Song Detail -->
     <div id="songDetail" style="display:none;">
       <div class="song-detail-header">
         <div class="song-detail-title" id="detailTitle"></div>
@@ -578,7 +715,7 @@
   </div>
 
   <script>
-    // ===== Song Database (500+ songs structure - sample shown) =====
+    // ===== Song Database =====
     const SONGS = [
       { id: '1', title: 'Mr. Brightside', artist: 'The Killers', year: 2003, genre: 'Pop-Rock', lyrics: `Coming out of my cage
 And I've been doing just fine
@@ -615,46 +752,52 @@ Drifting through the wind`, chords: ['C', 'G', 'Am', 'F'] },
     // ===== Install Logic =====
     let deferredPrompt;
     const installBtn = document.getElementById('installBtn');
+    const installOverlay = document.getElementById('installOverlay');
 
     window.addEventListener('beforeinstallprompt', (e) => {
       e.preventDefault();
       deferredPrompt = e;
       installBtn.textContent = 'Install App';
-      installBtn.classList.remove('installed');
     });
 
-    installBtn.addEventListener('click', async () => {
+    installBtn.addEventListener('click', () => {
       if (deferredPrompt) {
         deferredPrompt.prompt();
-        const { outcome } = await deferredPrompt.userChoice;
-        if (outcome === 'accepted') {
-          installBtn.textContent = '✅ Installed!';
-          installBtn.classList.add('installed');
-          installBtn.disabled = true;
-          setTimeout(() => {
-            document.getElementById('installScreen').style.display = 'none';
-            document.getElementById('appScreen').style.display = 'flex';
-            initApp();
-          }, 800);
-        }
-        deferredPrompt = null;
-      } else {
-        // Already installed or browser doesn't support prompt
-        if (window.matchMedia('(display-mode: standalone)').matches) {
-          // App is already installed
-          document.getElementById('installScreen').style.display = 'none';
-          document.getElementById('appScreen').style.display = 'flex';
-          initApp();
-        } else {
-          const isIOS = /iPad|iPhone|iPod/.test(navigator.userAgent);
-          if (isIOS) {
-            alert('Tap Share (↑) → "Add to Home Screen"');
-          } else {
-            alert('Tap menu (⋮) → "Add to Home Screen" or "Install"');
+        deferredPrompt.userChoice.then((choiceResult) => {
+          if (choiceResult.outcome === 'accepted') {
+            installBtn.textContent = '✅ Installed!';
+            installBtn.classList.add('installed');
+            installBtn.disabled = true;
+            setTimeout(() => {
+              document.getElementById('installScreen').style.display = 'none';
+              document.getElementById('appScreen').style.display = 'flex';
+              initApp();
+            }, 800);
           }
-        }
+          deferredPrompt = null;
+        });
+      } else {
+        // Show manual install instructions
+        installOverlay.style.display = 'flex';
       }
     });
+
+    function closeInstallModal() {
+      installOverlay.style.display = 'none';
+    }
+
+    // Close modal when clicking outside
+    installOverlay.addEventListener('click', (e) => {
+      if (e.target === installOverlay) closeInstallModal();
+    });
+
+    // Device step tabs
+    function showDeviceSteps(device) {
+      document.querySelectorAll('.install-device-btn').forEach(b => b.classList.remove('active'));
+      event.target.classList.add('active');
+      document.querySelectorAll('.install-steps').forEach(s => s.classList.remove('active'));
+      document.getElementById('steps-' + device).classList.add('active');
+    }
 
     // ===== App Init =====
     function initApp() {
@@ -712,7 +855,6 @@ Drifting through the wind`, chords: ['C', 'G', 'Am', 'F'] },
       document.getElementById('detailLyrics').textContent = song.lyrics;
       document.getElementById('songDetail').style.display = 'block';
       document.querySelectorAll('.tab').forEach(t => t.classList.remove('active'));
-      // Scroll to top
       window.scrollTo(0, 0);
     }
 
@@ -782,17 +924,15 @@ Drifting through the wind`, chords: ['C', 'G', 'Am', 'F'] },
       }
     }
 
-    // Wire sign in to user card
     document.querySelector('.user-card').addEventListener('click', (e) => {
       if (e.target.textContent.includes('Sign In')) signIn();
     });
 
-    // Close song detail when clicking outside
     document.getElementById('songDetail').addEventListener('click', (e) => {
       if (e.target.id === 'songDetail') closeSong();
     });
 
-    // Check if already installed
+    // Check if already installed (standalone mode)
     if (window.matchMedia('(display-mode: standalone)').matches) {
       document.getElementById('installScreen').style.display = 'none';
       document.getElementById('appScreen').style.display = 'flex';
