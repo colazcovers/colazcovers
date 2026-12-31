@@ -51,6 +51,13 @@
       margin-bottom: 40px;
     }
 
+    .hero-text {
+      font-size: 16px;
+      color: var(--muted);
+      max-width: 400px;
+      margin-bottom: 32px;
+    }
+
     .download-section {
       width: 100%;
       max-width: 400px;
@@ -97,11 +104,31 @@
     .download-btn:hover { background: #fff; }
     .download-btn:active { transform: scale(0.98); }
 
-    .install-note {
-      font-size: 12px;
+    .install-instructions {
+      margin-top: 16px;
+      padding: 16px;
+      background: rgba(255, 215, 0, 0.05);
+      border: 1px solid rgba(255, 215, 0, 0.1);
+      border-radius: 12px;
+      font-size: 13px;
       color: var(--muted);
-      margin-top: 12px;
-      line-height: 1.5;
+      text-align: left;
+      line-height: 1.6;
+    }
+
+    .install-instructions h4 {
+      color: var(--gold);
+      font-size: 14px;
+      margin-bottom: 8px;
+    }
+
+    .install-instructions ol {
+      margin-left: 20px;
+      color: var(--text);
+    }
+
+    .install-instructions li {
+      margin-bottom: 6px;
     }
 
     .features {
@@ -129,22 +156,6 @@
       margin-top: auto;
       padding-top: 40px;
     }
-
-    /* Hidden on desktop */
-    .mobile-only { display: none; }
-    .desktop-only { display: block; }
-
-    @media (max-width: 768px) {
-      .mobile-only { display: block; }
-      .desktop-only { display: none; }
-    }
-
-    .hero-text {
-      font-size: 16px;
-      color: var(--muted);
-      max-width: 400px;
-      margin-bottom: 32px;
-    }
   </style>
 </head>
 <body>
@@ -154,23 +165,12 @@
 
   <p class="hero-text">The ultimate guitar app with 500+ pop, country &amp; pop-rock songs (2000-2020), full lyrics, chord charts, tuner and course.</p>
 
-  <!-- Mobile Download -->
-  <div class="download-section mobile-only">
+  <div class="download-section">
     <div class="download-card">
-      <h3>📱 Install App</h3>
-      <p>Tap the button below to install ColazCovers on your phone.</p>
-      <button class="download-btn" onclick="installApp()">Install Now</button>
-      <p class="install-note" id="mobileNote">This will add the app to your home screen.</p>
-    </div>
-  </div>
-
-  <!-- Desktop Download -->
-  <div class="download-section desktop-only">
-    <div class="download-card">
-      <h3>💻 Download for Desktop</h3>
-      <p>Get the desktop version for your computer.</p>
-      <button class="download-btn" onclick="installApp()">Install Now</button>
-      <p class="install-note" id="desktopNote">This will install the app on your computer.</p>
+      <h3>📥 Install App</h3>
+      <p>Choose your device for install instructions.</p>
+      <button class="download-btn" onclick="showInstructions()">Show Install Instructions</button>
+      <div id="instructions" class="install-instructions" style="display:none;"></div>
     </div>
   </div>
 
@@ -188,32 +188,89 @@
   </footer>
 
   <script>
-    let deferredPrompt;
+    function detectDevice() {
+      const ua = navigator.userAgent;
+      if (/iPad|iPhone|iPod/.test(ua)) return 'ios';
+      if (/Android/.test(ua)) return 'android';
+      if (/Windows/.test(ua)) return 'windows';
+      if (/Macintosh|Mac OS X/.test(ua)) return 'mac';
+      return 'other';
+    }
 
-    window.addEventListener('beforeinstallprompt', (e) => {
-      e.preventDefault();
-      deferredPrompt = e;
-    });
+    function showInstructions() {
+      const device = detectDevice();
+      const box = document.getElementById('instructions');
+      const btn = document.querySelector('.download-btn');
 
-    function installApp() {
-      if (deferredPrompt) {
-        deferredPrompt.prompt();
-        deferredPrompt.userChoice.then((choiceResult) => {
-          if (choiceResult.outcome === 'accepted') {
-            document.getElementById('mobileNote').textContent = '✅ App installed! Open it from your home screen.';
-            document.getElementById('desktopNote').textContent = '✅ App installed! Open it from your desktop.';
-          }
-          deferredPrompt = null;
-        });
+      let html = '';
+
+      if (device === 'ios') {
+        html = `
+          <h4>iPhone / iPad</h4>
+          <ol>
+            <li>Open <b>Safari</b> (not Chrome)</li>
+            <li>Go to <b>colazcovers.github.io/colazcovers</b></li>
+            <li>Tap the <b>Share button</b> (square with ↑ arrow at bottom)</li>
+            <li>Scroll down and tap <b>"Add to Home Screen"</b></li>
+            <li>Tap <b>Add</b></li>
+          </ol>
+          <p style="margin-top:8px;color:var(--muted);font-size:12px;">The app icon will appear on your home screen.</p>
+        `;
+        btn.textContent = '✅ iOS Instructions';
+      } else if (device === 'android') {
+        html = `
+          <h4>Android</h4>
+          <ol>
+            <li>Open <b>Chrome</b></li>
+            <li>Go to <b>colazcovers.github.io/colazcovers</b></li>
+            <li>Tap the <b>⋮ menu</b> (three dots top right)</li>
+            <li>Tap <b>"Add to Home Screen"</b> or <b>"Install app"</b></li>
+            <li>Confirm installation</li>
+          </ol>
+          <p style="margin-top:8px;color:var(--muted);font-size:12px;">The app icon will appear on your home screen.</p>
+        `;
+        btn.textContent = '✅ Android Instructions';
+      } else if (device === 'windows') {
+        html = `
+          <h4>Windows PC</h4>
+          <ol>
+            <li>Open <b>Chrome</b> or <b>Edge</b></li>
+            <li>Go to <b>colazcovers.github.io/colazcovers</b></li>
+            <li>Look for the <b>install icon</b> (📥 or "Install app") in the address bar</li>
+            <li>Click it and select <b>Install</b></li>
+            <li>Or press <b>F12</b> → <b>Application</b> tab → <b>Manifest</b> → <b>Install</b></li>
+          </ol>
+          <p style="margin-top:8px;color:var(--muted);font-size:12px;">ColazCovers will appear in your Start menu.</p>
+        `;
+        btn.textContent = '✅ Windows Instructions';
+      } else if (device === 'mac') {
+        html = `
+          <h4>Mac</h4>
+          <ol>
+            <li>Open <b>Chrome</b> or <b>Safari</b></li>
+            <li>Go to <b>colazcovers.github.io/colazcovers</b></li>
+            <li>Click the <b>install icon</b> in the address bar</li>
+            <li>Confirm installation</li>
+          </ol>
+          <p style="margin-top:8px;color:var(--muted);font-size:12px;">ColazCovers will appear in your Applications folder.</p>
+        `;
+        btn.textContent = '✅ Mac Instructions';
       } else {
-        // Fallback instructions
-        const isIOS = /iPad|iPhone|iPod/.test(navigator.userAgent);
-        if (isIOS) {
-          alert('To install: Tap Share (↑) → "Add to Home Screen"');
-        } else {
-          alert('To install: Tap menu (⋮) → "Add to Home Screen" or "Install"');
-        }
+        html = `
+          <h4>General Instructions</h4>
+          <ol>
+            <li>Open <b>Chrome</b> or <b>Edge</b></li>
+            <li>Go to <b>colazcovers.github.io/colazcovers</b></li>
+            <li>Click the install icon in the address bar (if visible)</li>
+            <li>Or use the browser menu to add to home screen</li>
+          </ol>
+        `;
+        btn.textContent = '✅ Instructions';
       }
+
+      box.innerHTML = html;
+      box.style.display = 'block';
+      box.scrollIntoView({ behavior: 'smooth', block: 'nearest' });
     }
 
     // Register Service Worker
