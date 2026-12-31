@@ -1,0 +1,520 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <meta name="theme-color" content="#FFD700">
+  <meta name="description" content="ColazCovers - The ultimate guitar app with 500+ pop, country & pop-rock songs (2000-2020), full lyrics and chord charts, guitar tuner, chord recognition and course.">
+  <meta name="apple-mobile-web-app-capable" content="yes">
+  <meta name="apple-mobile-web-app-status-bar-style" content="black-translucent">
+  <meta name="apple-mobile-web-app-title" content="ColazCovers">
+  <link rel="manifest" href="manifest.json">
+  <link rel="apple-touch-icon" href="../assets/images/background.svg">
+  <title>ColazCovers - Download the Guitar App</title>
+  <style>
+    :root {
+      --gold: #FFD700;
+      --bg: #000000;
+      --surface: #0a0a0a;
+      --text: #ffffff;
+      --muted: #888888;
+    }
+
+    * { margin: 0; padding: 0; box-sizing: border-box; }
+
+    body {
+      font-family: -apple-system, BlinkMacSystemFont, 'Segoe UI', Roboto, sans-serif;
+      background: var(--bg);
+      color: var(--text);
+      line-height: 1.6;
+    }
+
+    a { text-decoration: none; }
+
+    /* Header */
+    header {
+      position: fixed;
+      top: 0;
+      width: 100%;
+      padding: 20px 20px 0;
+      z-index: 100;
+    }
+
+    .header-wrapper {
+      max-width: 1000px;
+      margin: 0 auto;
+      display: flex;
+      justify-content: space-between;
+      align-items: flex-start;
+    }
+
+    .logo {
+      font-size: 22px;
+      font-weight: bold;
+      color: var(--gold);
+      letter-spacing: -0.5px;
+    }
+
+    .nav-links {
+      display: flex;
+      gap: 24px;
+    }
+
+    .nav-links a {
+      color: var(--muted);
+      font-size: 14px;
+      font-weight: 500;
+      transition: color 0.2s;
+    }
+
+    .nav-links a:hover { color: var(--gold); }
+
+    /* Hero */
+    .hero {
+      min-height: 100vh;
+      display: flex;
+      flex-direction: column;
+      align-items: center;
+      justify-content: center;
+      text-align: center;
+      padding: 160px 20px 80px;
+    }
+
+    .hero h1 {
+      font-size: clamp(36px, 7vw, 64px);
+      font-weight: bold;
+      color: var(--gold);
+      line-height: 1.1;
+      margin-bottom: 16px;
+    }
+
+    .hero h1 span { color: var(--text); }
+
+    .hero p {
+      font-size: clamp(15px, 3vw, 18px);
+      color: var(--muted);
+      margin-bottom: 32px;
+      max-width: 560px;
+    }
+
+    .hero .badge {
+      display: inline-block;
+      padding: 8px 16px;
+      background: rgba(255, 215, 0, 0.1);
+      border: 1px solid var(--gold);
+      border-radius: 20px;
+      color: var(--gold);
+      font-size: 11px;
+      font-weight: 600;
+      letter-spacing: 1px;
+      text-transform: uppercase;
+      margin-bottom: 24px;
+    }
+
+    /* Download Cards */
+    .download-section {
+      padding: 40px 0;
+    }
+
+    .download-cards {
+      max-width: 600px;
+      margin: 0 auto;
+      display: grid;
+      grid-template-columns: repeat(auto-fit, minmax(220px, 1fr));
+      gap: 20px;
+    }
+
+    .download-card {
+      background: var(--surface);
+      border: 1px solid rgba(255, 215, 0, 0.15);
+      border-radius: 16px;
+      padding: 32px 20px;
+      text-align: center;
+      transition: border-color 0.2s;
+    }
+
+    .download-card:hover { border-color: var(--gold); }
+
+    .download-card h3 {
+      font-size: 16px;
+      color: var(--gold);
+      margin-bottom: 8px;
+    }
+
+    .download-card p {
+      font-size: 12px;
+      color: var(--muted);
+      margin-bottom: 20px;
+    }
+
+    .download-btn {
+      width: 100%;
+      padding: 14px;
+      background: var(--gold);
+      color: #000;
+      border: none;
+      border-radius: 12px;
+      font-size: 14px;
+      font-weight: 700;
+      cursor: pointer;
+      transition: background 0.2s;
+    }
+
+    .download-btn:hover { background: #fff; }
+    .download-btn:active { transform: scale(0.98); }
+
+    /* QR Code */
+    .qr-code {
+      width: 140px;
+      height: 140px;
+      background: #fff;
+      padding: 8px;
+      border-radius: 8px;
+      margin: 0 auto 12px;
+      display: flex;
+      align-items: center;
+      justify-content: center;
+      font-size: 48px;
+    }
+
+    /* Features */
+    .features {
+      padding: 60px 0;
+      background: var(--surface);
+    }
+
+    .section-header {
+      text-align: center;
+      margin-bottom: 40px;
+    }
+
+    .section-header h2 {
+      font-size: 30px;
+      color: var(--gold);
+      margin-bottom: 12px;
+    }
+
+    .section-header p {
+      color: var(--muted);
+      font-size: 15px;
+    }
+
+    .features-grid {
+      max-width: 800px;
+      margin: 0 auto;
+      display: grid;
+      grid-template-columns: repeat(auto-fit, minmax(200px, 1fr));
+      gap: 24px;
+    }
+
+    .feature-card {
+      background: var(--bg);
+      border: 1px solid rgba(255, 215, 0, 0.1);
+      border-radius: 16px;
+      padding: 24px 20px;
+      transition: border-color 0.2s;
+    }
+
+    .feature-card:hover { border-color: var(--gold); }
+
+    .feature-icon {
+      width: 40px;
+      height: 40px;
+      background: linear-gradient(135deg, var(--gold), #DAA520);
+      border-radius: 12px;
+      display: flex;
+      align-items: center;
+      justify-content: center;
+      font-size: 20px;
+      margin-bottom: 16px;
+    }
+
+    .feature-card h3 {
+      font-size: 15px;
+      color: var(--light);
+      margin-bottom: 8px;
+    }
+
+    .feature-card p {
+      font-size: 13px;
+      color: var(--muted);
+    }
+
+    /* Songs */
+    .songs {
+      padding: 60px 0;
+    }
+
+    .song-count {
+      font-size: 36px;
+      font-weight: bold;
+      color: var(--gold);
+      text-align: center;
+      margin-bottom: 8px;
+    }
+
+    .song-label {
+      text-align: center;
+      color: var(--muted);
+      font-size: 14px;
+      margin-bottom: 40px;
+    }
+
+    .genres {
+      display: flex;
+      justify-content: center;
+      gap: 12px;
+      flex-wrap: wrap;
+      margin-bottom: 40px;
+    }
+
+    .genre-pill {
+      padding: 10px 20px;
+      border: 1px solid rgba(255, 215, 0, 0.2);
+      border-radius: 20px;
+      color: var(--gold);
+      font-size: 12px;
+      font-weight: 500;
+      transition: all 0.2s;
+    }
+
+    .genre-pill:hover { background: var(--gold); color: #000; }
+
+    /* CTA */
+    .cta {
+      text-align: center;
+      padding: 60px 0;
+    }
+
+    .cta h2 {
+      font-size: 32px;
+      color: var(--gold);
+      margin-bottom: 16px;
+    }
+
+    .cta p {
+      color: var(--muted);
+      font-size: 15px;
+      margin-bottom: 32px;
+    }
+
+    .cta-buttons {
+      display: flex;
+      gap: 12px;
+      justify-content: center;
+      flex-wrap: wrap;
+    }
+
+    .btn-gold {
+      padding: 14px 32px;
+      background: var(--gold);
+      color: #000;
+      border: none;
+      border-radius: 12px;
+      font-size: 14px;
+      font-weight: 700;
+      cursor: pointer;
+      transition: background 0.2s;
+    }
+
+    .btn-gold:hover { background: #fff; }
+
+    .btn-outline {
+      padding: 14px 32px;
+      background: transparent;
+      color: var(--gold);
+      border: 2px solid var(--gold);
+      border-radius: 12px;
+      font-size: 14px;
+      font-weight: 700;
+      cursor: pointer;
+      transition: all 0.2s;
+    }
+
+    .btn-outline:hover { background: var(--gold); color: #000; }
+
+    /* Footer */
+    footer {
+      padding: 30px 0;
+      border-top: 1px solid rgba(255, 215, 0, 0.05);
+      text-align: center;
+    }
+
+    footer p {
+      color: var(--muted);
+      font-size: 12px;
+    }
+
+    /* Mobile */
+    @media (max-width: 480px) {
+      .header-wrapper { flex-direction: column; gap: 16px; }
+      .nav-links { order: 2; width: 100%; justify-content: center; }
+    }
+  </style>
+</head>
+<body>
+
+  <header>
+    <div class="header-wrapper">
+      <a href="#" class="logo">colazcovers</a>
+      <ul class="nav-links">
+        <li><a href="#download">Download</a></li>
+        <li><a href="#features">Features</a></li>
+        <li><a href="#songs">Songs</a></li>
+      </ul>
+    </div>
+  </header>
+
+  <section class="hero">
+    <div class="hero-badge">New Version Available</div>
+    <h1>colazcovers<span>🎸</span></h1>
+    <p>The ultimate guitar app with 500+ pop, country &amp; pop-rock songs (2000-2020) with full lyrics and chord charts. Includes tuner, chord recognition and a step-by-step course.</p>
+  </section>
+
+  <section id="download" class="download-section">
+    <div class="download-cards">
+      <!-- iOS -->
+      <div class="download-card">
+        <div class="icon">📱</div>
+        <h3>iPhone &amp; iPad</h3>
+        <p>iOS 14.0+</p>
+        <div class="qr-code">📷</div>
+        <p style="font-size:11px;margin-bottom:12px;">Scan with camera</p>
+        <a href="https://expo.dev/@colazcovers/colazcovers" class="download-btn">Open in Expo Go</a>
+      </div>
+
+      <!-- Android -->
+      <div class="download-card">
+        <div class="icon">🤖</div>
+        <h3>Android</h3>
+        <p>Android 8.0+</p>
+        <div class="qr-code">📷</div>
+        <p style="font-size:11px;margin-bottom:12px;">Scan with Expo Go</p>
+        <a href="https://expo.dev/@colazcovers/colazcovers" class="download-btn">Open in Expo Go</a>
+      </div>
+
+      <!-- Windows -->
+      <div class="download-card">
+        <div class="icon">💻</div>
+        <h3>Windows</h3>
+        <p>Windows 10+</p>
+        <a href="https://github.com/colazcovers/colazcovers/releases/latest/download/ColazCovers-Setup.exe" class="download-btn">Download for Windows</a>
+      </div>
+
+      <!-- macOS -->
+      <div class="download-card">
+        <div class="icon">🍎</div>
+        <h3>macOS</h3>
+        <p>macOS 11.0+</p>
+        <a href="https://github.com/colazcovers/colazcovers/releases/latest/download/ColazCovers.dmg" class="download-btn">Download for Mac</a>
+      </div>
+    </div>
+  </section>
+
+  <section id="features" class="features">
+    <div class="section-header">
+      <h2>All a guitarist needs</h2>
+      <p>Professional tools in one app</p>
+    </div>
+
+    <div class="features-grid">
+      <div class="feature-card">
+        <div class="feature-icon">📚</div>
+        <h3>500+ Songs</h3>
+        <p>Pop, country &amp; pop-rock from 2000‑2020. Full lyrics &amp; chord charts for every song.</p>
+      </div>
+
+      <div class="feature-card">
+        <div class="feature-icon">🎵</div>
+        <h3>Guitar Tuner</h3>
+        <p>Precise tuner for all standard tunings. Tune your guitar quickly and accurately.</p>
+      </div>
+
+      <div class="feature-card">
+        <div class="feature-icon">🎯</div>
+        <h3>Chord Recognition</h3>
+        <p>Play a chord and the app automatically detects it. Real-time feedback included.</p>
+      </div>
+
+      <div class="feature-card">
+        <div class="feature-icon">👤</div>
+        <h3>User Accounts</h3>
+        <p>Create an account and save your progress, favorite songs and learned chords.</p>
+      </div>
+
+      <div class="feature-card">
+        <div class="feature-icon">📸</div>
+        <h3>Background Photo</h3>
+        <p>Set your own photo as the app background. Make it truly yours.</p>
+      </div>
+
+      <div class="feature-card">
+        <div class="feature-icon">🎓</div>
+        <h3>Course</h3>
+        <p>Step‑by‑step guitar course for beginners &amp; advanced players. Learn chords, rhythms &amp; songs.</p>
+      </div>
+    </div>
+  </section>
+
+  <section id="songs" class="songs">
+    <div class="song-count">500+</div>
+    <div class="song-label">Songs from the 2000‑2020 era</div>
+
+    <div class="genres">
+      <span class="genre-pill">Pop</span>
+      <span class="genre-pill">Country</span>
+      <span class="genre-pill">Pop‑Rock</span>
+      <span class="genre-pill">Indie</span>
+      <span class="genre-pill">Folk</span>
+    </div>
+  </section>
+
+  <section class="cta">
+    <h2>Ready to start playing?</h2>
+    <p>Download ColazCovers today and begin your guitar journey.</p>
+    <div class="cta-buttons">
+      <button class="btn-gold" onclick="document.getElementById('download').scrollIntoView({behavior:'smooth'})">Download Now</button>
+      <button class="btn-outline" onclick="window.open('https://github.com/colazcovers/colazcovers','_blank')">View Source</button>
+    </div>
+  </section>
+
+  <footer>
+    <p>&copy; 2026 ColazCovers. All rights reserved. Made with ❤️ for guitarists.</p>
+  </footer>
+
+  <script>
+    // Register Service Worker for PWA
+    if ('serviceWorker' in navigator) {
+      window.addEventListener('load', () => {
+        navigator.serviceWorker.register('./sw.js')
+          .then((reg) => console.log('SW registered:', reg.scope))
+          .catch((err) => console.log('SW registration failed:', err));
+      });
+    }
+
+    // Install prompt
+    let deferredPrompt;
+    window.addEventListener('beforeinstallprompt', (e) => {
+      e.preventDefault();
+      deferredPrompt = e;
+      console.log('Install prompt ready');
+    });
+
+    // Handle install button
+    function installApp() {
+      if (deferredPrompt) {
+        deferredPrompt.prompt();
+        deferredPrompt.userChoice.then((choiceResult) => {
+          if (choiceResult.outcome === 'accepted') {
+            console.log('User accepted install');
+          }
+          deferredPrompt = null;
+        });
+      } else {
+        alert('To install: tap Share button in Safari and select "Add to Home Screen"');
+      }
+    }
+  </script>
+
+</body>
+</html>
