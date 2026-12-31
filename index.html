@@ -4,16 +4,17 @@
   <meta charset="UTF-8">
   <meta name="viewport" content="width=device-width, initial-scale=1.0">
   <meta name="theme-color" content="#FFD700">
-  <meta name="description" content="ColazCovers - Web app with 500+ pop, country & pop-rock songs (2000-2020), full lyrics and chord charts, guitar tuner, chord recognition and course.">
+  <meta name="description" content="ColazCovers - The ultimate guitar app with 500+ pop, country & pop-rock songs (2000-2020), full lyrics and chord charts, guitar tuner, chord recognition and course.">
   <meta name="apple-mobile-web-app-capable" content="yes">
   <meta name="apple-mobile-web-app-status-bar-style" content="black-translucent">
   <meta name="apple-mobile-web-app-title" content="ColazCovers">
   <link rel="manifest" href="manifest.json">
   <link rel="apple-touch-icon" href="../assets/images/background.svg">
-  <title>ColazCovers - Web App</title>
+  <title>ColazCovers - Guitar App</title>
   <style>
     :root {
       --gold: #FFD700;
+      --gold-dark: #DAA520;
       --bg: #000000;
       --surface: #0a0a0a;
       --text: #ffffff;
@@ -36,29 +37,32 @@
       padding: 20px;
     }
 
+    a { text-decoration: none; }
+
     .logo {
-      font-size: 56px;
+      font-size: 64px;
       font-weight: bold;
       color: var(--gold);
       margin-bottom: 8px;
+      letter-spacing: -1px;
     }
 
     .tagline {
-      font-size: 16px;
+      font-size: 18px;
       color: var(--muted);
-      margin-bottom: 30px;
+      margin-bottom: 48px;
     }
 
     .hero-text {
       font-size: 16px;
       color: var(--muted);
-      max-width: 420px;
-      margin-bottom: 40px;
+      max-width: 480px;
+      margin-bottom: 48px;
     }
 
-    .app-link {
+    .open-btn {
       display: inline-block;
-      padding: 20px 60px;
+      padding: 20px 80px;
       background: var(--gold);
       color: #000;
       border: none;
@@ -67,62 +71,34 @@
       font-weight: 700;
       text-decoration: none;
       transition: background 0.2s, transform 0.2s;
-      margin-bottom: 20px;
+      margin-bottom: 64px;
     }
 
-    .app-link:hover {
+    .open-btn:hover {
       background: #fff;
-      transform: scale(1.03);
+      transform: scale(1.02);
     }
 
-    .app-link:active {
-      transform: scale(0.97);
-    }
-
-    .install-note {
-      margin-top: 16px;
-      padding: 16px;
-      background: rgba(255, 215, 0, 0.05);
-      border: 1px solid rgba(255, 215, 0, 0.1);
-      border-radius: 12px;
-      font-size: 13px;
-      color: var(--muted);
-      max-width: 420px;
-      text-align: left;
-      line-height: 1.6;
-    }
-
-    .install-note h4 {
-      color: var(--gold);
-      font-size: 14px;
-      margin-bottom: 8px;
-    }
-
-    .install-note ol {
-      margin-left: 20px;
-      color: var(--text);
-    }
-
-    .install-note li {
-      margin-bottom: 6px;
+    .open-btn:active {
+      transform: scale(0.98);
     }
 
     .features {
       display: flex;
-      gap: 10px;
+      gap: 12px;
       flex-wrap: wrap;
       justify-content: center;
-      max-width: 420px;
-      margin-bottom: 40px;
+      max-width: 560px;
+      margin-bottom: 64px;
     }
 
     .feature-pill {
-      padding: 8px 16px;
+      padding: 8px 18px;
       background: var(--surface);
       border: 1px solid rgba(255, 215, 0, 0.2);
       border-radius: 20px;
       color: var(--gold);
-      font-size: 12px;
+      font-size: 13px;
       font-weight: 500;
     }
 
@@ -137,22 +113,11 @@
 <body>
 
   <div class="logo">colazcovers</div>
-  <div class="tagline">Guitar Web App • 500+ Songs • Free</div>
+  <div class="tagline">Guitar App • 500+ Songs • Free</div>
 
   <p class="hero-text">The ultimate guitar app with 500+ pop, country &amp; pop-rock songs (2000-2020), full lyrics, chord charts, tuner and course.</p>
 
-  <a href="https://colazcovers.github.io/colazcovers/" class="app-link" onclick="openApp(); return false;">Open Web App</a>
-
-  <div class="install-note">
-    <h4>How to install the web app on your device:</h4>
-    <ol>
-      <li><b>iPhone/iPad:</b> Safari → Share (↑) → "Add to Home Screen"</li>
-      <li><b>Android:</b> Chrome → ⋮ → "Add to Home Screen" or "Install app"</li>
-      <li><b>Windows:</b> Chrome/Edge → install icon in address bar</li>
-      <li><b>Mac:</b> Chrome/Safari → install icon in address bar</li>
-    </ol>
-    <p style="margin-top:8px;font-size:12px;color:var(--muted);">After installing, open it like a normal app from your home screen.</p>
-  </div>
+  <a href="https://colazcovers.github.io/colazcovers/" class="open-btn" onclick="openApp(); return false;">Open Web App</a>
 
   <div class="features">
     <span class="feature-pill">🎸 500+ Songs</span>
@@ -176,12 +141,20 @@
     });
 
     function openApp() {
-      // If a PWA is installed, it opens standalone.
-      // Otherwise just open the web app URL.
-      window.open('https://colazcovers.github.io/colazcovers/', '_blank');
+      if (deferredPrompt) {
+        deferredPrompt.prompt();
+        deferredPrompt.userChoice.then((choiceResult) => {
+          if (choiceResult.outcome === 'accepted') {
+            window.location.href = 'https://colazcovers.github.io/colazcovers/';
+          }
+          deferredPrompt = null;
+        });
+      } else {
+        window.location.href = 'https://colazcovers.github.io/colazcovers/';
+      }
     }
 
-    // Register Service Worker for PWA installability
+    // Register Service Worker
     if ('serviceWorker' in navigator) {
       window.addEventListener('load', () => {
         navigator.serviceWorker.register('./sw.js')
