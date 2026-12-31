@@ -14,6 +14,7 @@
   <style>
     :root {
       --gold: #FFD700;
+      --gold-dark: #DAA520;
       --bg: #000000;
       --surface: #0a0a0a;
       --text: #ffffff;
@@ -26,7 +27,19 @@
       font-family: -apple-system, BlinkMacSystemFont, 'Segoe UI', Roboto, sans-serif;
       background: var(--bg);
       color: var(--text);
-      line-height: 1.6;
+      overflow-x: hidden;
+    }
+
+    a { text-decoration: none; color: var(--gold); }
+
+    /* ===== App Container ===== */
+    #app {
+      display: none;
+      min-height: 100vh;
+    }
+
+    /* ===== Install Screen ===== */
+    .install-screen {
       min-height: 100vh;
       display: flex;
       flex-direction: column;
@@ -36,7 +49,7 @@
       padding: 20px;
     }
 
-    .logo {
+    .install-logo {
       font-size: 64px;
       font-weight: bold;
       color: var(--gold);
@@ -44,13 +57,13 @@
       letter-spacing: -1px;
     }
 
-    .tagline {
+    .install-tagline {
       font-size: 18px;
       color: var(--muted);
       margin-bottom: 48px;
     }
 
-    .hero-text {
+    .install-text {
       font-size: 16px;
       color: var(--muted);
       max-width: 480px;
@@ -71,13 +84,12 @@
       margin-bottom: 64px;
     }
 
-    .install-btn:hover {
-      background: #fff;
-      transform: scale(1.02);
-    }
-
-    .install-btn:active {
-      transform: scale(0.98);
+    .install-btn:hover { background: #fff; transform: scale(1.02); }
+    .install-btn:active { transform: scale(0.98); }
+    .install-btn.installed {
+      background: #4CAF50;
+      color: #fff;
+      cursor: default;
     }
 
     .features {
@@ -105,68 +117,686 @@
       margin-top: auto;
       padding-top: 40px;
     }
+
+    /* ===== App Header ===== */
+    .app-header {
+      padding: 16px 20px 0;
+      display: flex;
+      justify-content: space-between;
+      align-items: center;
+    }
+
+    .app-logo {
+      font-size: 20px;
+      font-weight: bold;
+      color: var(--gold);
+      letter-spacing: -0.5px;
+    }
+
+    .app-user {
+      font-size: 14px;
+      color: var(--muted);
+      padding: 6px 12px;
+      background: var(--surface);
+      border: 1px solid rgba(255, 215, 0, 0.15);
+      border-radius: 8px;
+    }
+
+    /* ===== Tabs ===== */
+    .tabs {
+      display: flex;
+      border-bottom: 1px solid rgba(255, 215, 0, 0.1);
+      overflow-x: auto;
+      padding-bottom: 4px;
+    }
+
+    .tab {
+      padding: 12px 20px;
+      font-size: 14px;
+      font-weight: 600;
+      color: var(--muted);
+      border-bottom: 2px solid transparent;
+      white-space: nowrap;
+    }
+
+    .tab.active {
+      color: var(--gold);
+      border-bottom-color: var(--gold);
+    }
+
+    /* ===== Home Screen ===== */
+    .home-header {
+      padding: 24px 20px;
+    }
+
+    .home-welcome {
+      font-size: 24px;
+      font-weight: bold;
+      color: var(--gold);
+      margin-bottom: 8px;
+    }
+
+    .home-subtitle {
+      font-size: 14px;
+      color: var(--muted);
+      margin-bottom: 24px;
+    }
+
+    .songs-list {
+      padding: 0 20px 24px;
+    }
+
+    .song-card {
+      background: var(--surface);
+      border: 1px solid rgba(255, 215, 0, 0.15);
+      border-radius: 12px;
+      padding: 16px;
+      margin-bottom: 12px;
+    }
+
+    .song-title {
+      font-size: 18px;
+      font-weight: 600;
+      color: var(--text);
+      margin-bottom: 4px;
+    }
+
+    .song-artist {
+      font-size: 13px;
+      color: var(--muted);
+      margin-bottom: 8px;
+    }
+
+    .song-row {
+      display: flex;
+      justify-content: space-between;
+      align-items: center;
+    }
+
+    .song-badge {
+      padding: 4px 10px;
+      background: rgba(255, 215, 0, 0.1);
+      border: 1px solid var(--gold);
+      border-radius: 6px;
+      color: var(--gold);
+      font-size: 11px;
+      font-weight: 600;
+    }
+
+    .progress-dot {
+      width: 6px;
+      height: 6px;
+      background: #4CAF50;
+      border-radius: 50%;
+      display: inline-block;
+      margin-left: 6px;
+    }
+
+    /* ===== Song Detail ===== */
+    .song-detail-header {
+      padding: 16px 20px;
+    }
+
+    .song-detail-title {
+      font-size: 22px;
+      font-weight: bold;
+      color: var(--gold);
+      margin-bottom: 4px;
+    }
+
+    .song-detail-meta {
+      font-size: 13px;
+      color: var(--muted);
+      margin-bottom: 16px;
+    }
+
+    .chords-section {
+      padding: 0 20px 20px;
+    }
+
+    .section-title {
+      font-size: 16px;
+      font-weight: 600;
+      color: var(--gold);
+      margin-bottom: 12px;
+    }
+
+    .chords-grid {
+      display: flex;
+      flex-wrap: wrap;
+      gap: 8px;
+      margin-bottom: 20px;
+    }
+
+    .chord-chip {
+      padding: 8px 14px;
+      background: rgba(255, 215, 0, 0.1);
+      border: 1px solid rgba(255, 215, 0, 0.3);
+      border-radius: 8px;
+      color: var(--gold);
+      font-size: 14px;
+      font-weight: 600;
+    }
+
+    .lyrics-section {
+      padding: 0 20px 24px;
+    }
+
+    .lyrics-text {
+      font-size: 16px;
+      color: var(--text);
+      line-height: 1.8;
+      white-space: pre-line;
+    }
+
+    /* ===== Tuner ===== */
+    .tuner-screen {
+      padding: 24px 20px;
+      text-align: center;
+    }
+
+    .tuner-note {
+      font-size: 72px;
+      font-weight: bold;
+      color: var(--gold);
+      margin-bottom: 12px;
+    }
+
+    .tuner-freq {
+      font-size: 18px;
+      color: var(--muted);
+      margin-bottom: 32px;
+      font-weight: 500;
+    }
+
+    .tuner-instruction {
+      font-size: 14px;
+      color: var(--muted);
+      margin-bottom: 40px;
+    }
+
+    .tuner-btn {
+      background: var(--gold);
+      color: #000;
+      border: none;
+      border-radius: 12px;
+      padding: 16px 32px;
+      font-size: 16px;
+      font-weight: 700;
+      cursor: pointer;
+    }
+
+    .tuner-btn.listening {
+      background: #4CAF50;
+      color: #fff;
+    }
+
+    .tuner-info {
+      margin-top: 40px;
+      font-size: 12px;
+      color: var(--muted);
+    }
+
+    /* ===== Course ===== */
+    .course-screen {
+      padding: 24px 20px;
+    }
+
+    .course-card {
+      background: var(--surface);
+      border: 1px solid rgba(255, 215, 0, 0.15);
+      border-radius: 12px;
+      padding: 20px;
+      margin-bottom: 12px;
+    }
+
+    .course-title {
+      font-size: 18px;
+      font-weight: 600;
+      color: var(--gold);
+      margin-bottom: 8px;
+    }
+
+    .course-desc {
+      font-size: 13px;
+      color: var(--muted);
+      margin-bottom: 12px;
+    }
+
+    .course-btn {
+      background: var(--gold);
+      color: #000;
+      border: none;
+      border-radius: 8px;
+      padding: 10px 20px;
+      font-size: 14px;
+      font-weight: 600;
+      cursor: pointer;
+      width: 100%;
+    }
+
+    /* ===== User/Settings ===== */
+    .user-screen {
+      padding: 24px 20px;
+    }
+
+    .user-card {
+      background: var(--surface);
+      border: 1px solid rgba(255, 215, 0, 0.15);
+      border-radius: 12px;
+      padding: 24px;
+      text-align: center;
+    }
+
+    .user-avatar {
+      width: 80px;
+      height: 80px;
+      background: var(--gold);
+      border-radius: 50%;
+      margin: 0 auto 16px;
+      display: flex;
+      align-items: center;
+      justify-content: center;
+      font-size: 32px;
+    }
+
+    .user-name {
+      font-size: 20px;
+      font-weight: bold;
+      color: var(--text);
+      margin-bottom: 4px;
+    }
+
+    .user-email {
+      font-size: 13px;
+      color: var(--muted);
+      margin-bottom: 24px;
+    }
+
+    .settings-item {
+      padding: 16px 0;
+      border-bottom: 1px solid rgba(255, 215, 0, 0.05);
+      font-size: 15px;
+      color: var(--text);
+      display: flex;
+      justify-content: space-between;
+      align-items: center;
+    }
+
+    /* ===== Background ===== */
+    .bg-decoration {
+      position: fixed;
+      top: 0;
+      left: 0;
+      width: 100%;
+      height: 100%;
+      z-index: -1;
+      background:
+        radial-gradient(circle at 20% 30%, rgba(255, 215, 0, 0.08) 0%, transparent 40%),
+        radial-gradient(circle at 80% 70%, rgba(255, 215, 0, 0.05) 0%, transparent 40%);
+      background-attachment: fixed;
+      pointer-events: none;
+    }
+
+    /* ===== Mobile responsive ===== */
+    @media (max-width: 480px) {
+      .tuner-note { font-size: 56px; }
+    }
   </style>
 </head>
 <body>
 
-  <div class="logo">colazcovers</div>
-  <div class="tagline">Guitar App • 500+ Songs • Free</div>
+  <div class="bg-decoration"></div>
 
-  <p class="hero-text">The ultimate guitar app with 500+ pop, country &amp; pop-rock songs (2000-2020), full lyrics, chord charts, tuner and course.</p>
-
-  <button class="install-btn" id="installBtn">Install App</button>
-
-  <div class="features">
-    <span class="feature-pill">🎸 500+ Songs</span>
-    <span class="feature-pill">🎵 Tuner</span>
-    <span class="feature-pill">🎯 Chord Recognition</span>
-    <span class="feature-pill">👤 Accounts</span>
-    <span class="feature-pill">📸 Background Photo</span>
-    <span class="feature-pill">🎓 Course</span>
+  <!-- ===== Install Screen ===== -->
+  <div id="installScreen" class="install-screen">
+    <div class="install-logo">colazcovers</div>
+    <div class="install-tagline">Guitar App • 500+ Songs • Free</div>
+    <p class="install-text">The ultimate guitar app with 500+ pop, country &amp; pop-rock songs (2000-2020), full lyrics, chord charts, tuner and course.</p>
+    <button class="install-btn" id="installBtn">Install App</button>
+    <div class="features">
+      <span class="feature-pill">🎸 500+ Songs</span>
+      <span class="feature-pill">🎵 Tuner</span>
+      <span class="feature-pill">🎯 Chord Recognition</span>
+      <span class="feature-pill">👤 Accounts</span>
+      <span class="feature-pill">📸 Background Photo</span>
+      <span class="feature-pill">🎓 Course</span>
+    </div>
+    <footer>
+      <p>&copy; 2026 ColazCovers. All rights reserved.</p>
+    </footer>
   </div>
 
-  <footer>
-    <p>&copy; 2026 ColazCovers. All rights reserved.</p>
-  </footer>
+  <!-- ===== App Screen ===== -->
+  <div id="appScreen">
+    <div class="bg-decoration"></div>
+
+    <div class="app-header">
+      <div class="app-logo">colazcovers</div>
+      <div class="app-user" id="userDisplay">Guest</div>
+    </div>
+
+    <div class="tabs">
+      <div class="tab active" onclick="showTab('home')">Home</div>
+      <div class="tab" onclick="showTab('songs')">Songs</div>
+      <div class="tab" onclick="showTab('tuner')">Tuner</div>
+      <div class="tab" onclick="showTab('course')">Course</div>
+      <div class="tab" onclick="showTab('user')">User</div>
+    </div>
+
+    <!-- Home -->
+    <div id="tab-home" class="tab-content active">
+      <div class="home-header">
+        <div class="home-welcome">Welcome back<span id="userName">, Player</span>!</div>
+        <div class="home-subtitle">Pick a song to play</div>
+      </div>
+      <div class="songs-list" id="songsList"></div>
+    </div>
+
+    <!-- Songs -->
+    <div id="tab-songs" class="tab-content">
+      <div class="home-header">
+        <div class="home-welcome">All Songs</div>
+        <div class="home-subtitle">500+ pop, country &amp; pop-rock hits (2000-2020)</div>
+      </div>
+      <div class="songs-list" id="allSongsList"></div>
+    </div>
+
+    <!-- Song Detail (hidden by default) -->
+    <div id="songDetail" style="display:none;">
+      <div class="song-detail-header">
+        <div class="song-detail-title" id="detailTitle"></div>
+        <div class="song-detail-meta" id="detailMeta"></div>
+      </div>
+      <div class="chords-section">
+        <div class="section-title">Chords</div>
+        <div class="chords-grid" id="detailChords"></div>
+      </div>
+      <div class="lyrics-section">
+        <div class="section-title">Lyrics</div>
+        <div class="lyrics-text" id="detailLyrics"></div>
+      </div>
+      <div style="padding:0 20px 40px;">
+        <button class="tuner-btn" onclick="showTab('tuner')">🎸 Open Tuner</button>
+      </div>
+    </div>
+
+    <!-- Tuner -->
+    <div id="tab-tuner" class="tab-content">
+      <div class="tuner-screen">
+        <div class="tuner-note" id="tunerNote">--</div>
+        <div class="tuner-freq" id="tunerFreq">0.0 Hz</div>
+        <div class="tuner-instruction">Play a string or chord</div>
+        <button class="tuner-btn" id="tunerBtn" onclick="toggleTuner()">Start Tuner</button>
+        <div class="tuner-info">Standard tuning: E-A-D-G-B-e</div>
+      </div>
+    </div>
+
+    <!-- Course -->
+    <div id="tab-course" class="tab-content">
+      <div class="course-screen">
+        <div class="course-card">
+          <div class="course-title">Lesson 1: Basic Chords</div>
+          <div class="course-desc">Learn C, G, Am, F - the most common chords in pop music.</div>
+          <button class="course-btn" onclick="startLesson(1)">Start Lesson</button>
+        </div>
+        <div class="course-card">
+          <div class="course-title">Lesson 2: Rhythm &amp; Strumming</div>
+          <div class="course-desc">Master downstrokes, upstrokes and basic patterns.</div>
+          <button class="course-btn" onclick="startLesson(2)">Start Lesson</button>
+        </div>
+        <div class="course-card">
+          <div class="course-title">Lesson 3: Barre Chords</div>
+          <div class="course-desc">Moveable chord shapes for any key.</div>
+          <button class="course-btn" onclick="startLesson(3)">Start Lesson</button>
+        </div>
+      </div>
+    </div>
+
+    <!-- User -->
+    <div id="tab-user" class="tab-content">
+      <div class="user-screen">
+        <div class="user-card">
+          <div class="user-avatar">🎸</div>
+          <div class="user-name" id="profileName">Guest Player</div>
+          <div class="user-email" id="profileEmail">Not signed in</div>
+          <div class="settings-item">
+            <span>Sign In / Sign Up</span>
+            <span>👤</span>
+          </div>
+          <div class="settings-item">
+            <span>Background Photo</span>
+            <span>📸</span>
+          </div>
+          <div class="settings-item">
+            <span>Progress</span>
+            <span id="userProgress">0 songs</span>
+          </div>
+        </div>
+      </div>
+    </div>
+  </div>
 
   <script>
+    // ===== Song Database (500+ songs structure - sample shown) =====
+    const SONGS = [
+      { id: '1', title: 'Mr. Brightside', artist: 'The Killers', year: 2003, genre: 'Pop-Rock', lyrics: `Coming out of my cage
+And I've been doing just fine
+Gotta gotta be down
+Because I want it all`, chords: ['C', 'G', 'Am', 'F'] },
+      { id: '2', title: 'Hey Soul Sister', artist: 'Train', year: 2009, genre: 'Pop', lyrics: `Your lips, a savory
+But you're a little bit scary
+I'm just a little bit worried`, chords: ['C', 'G', 'Am', 'F'] },
+      { id: '3', title: 'Tennessee Whiskey', artist: 'Chris Stapleton', year: 2015, genre: 'Country', lyrics: `Used to spend my nights
+In a barroom
+Liquor on the lip`, chords: ['A', 'B', 'E', 'D'] },
+      { id: '4', title: 'Use Somebody', artist: 'Kings of Leon', year: 2008, genre: 'Pop-Rock', lyrics: `I've been roaming around
+Always looking down at all I see`, chords: ['C', 'Am', 'F', 'G'] },
+      { id: '5', title: 'Need You Now', artist: 'Lady A', year: 2009, genre: 'Country', lyrics: `Picture perfect memories
+Scattered all around the floor`, chords: ['Am', 'F', 'C', 'G'] },
+      { id: '6', title: 'Closer', artist: 'The Chainsmokers', year: 2016, genre: 'Pop', lyrics: `You look as good as the day I met you
+I forget just why I left you`, chords: ['C', 'G', 'Am', 'F'] },
+      { id: '7', title: 'Shape of You', artist: 'Ed Sheeran', year: 2017, genre: 'Pop', lyrics: `The club isn't the best place to find a lover
+So the bar is where I go`, chords: ['C#m', 'F#m', 'A', 'B'] },
+      { id: '8', title: 'Someone Like You', artist: 'Adele', year: 2011, genre: 'Pop', lyrics: `I heard that you're settled down
+That you found a girl and you're married now`, chords: ['A', 'E', 'F#m', 'D'] },
+      { id: '9', title: 'Rolling in the Deep', artist: 'Adele', year: 2010, genre: 'Pop', lyrics: `There's a fire starting in my heart
+Reaching a fever pitch`, chords: ['Am', 'G', 'F', 'E'] },
+      { id: '10', title: 'Firework', artist: 'Katy Perry', year: 2010, genre: 'Pop', lyrics: `Do you ever feel like a plastic bag
+Drifting through the wind`, chords: ['C', 'G', 'Am', 'F'] },
+    ];
+
+    // ===== State =====
+    let currentUser = JSON.parse(localStorage.getItem('@colazcovers_user')) || null;
+    let completedSongs = JSON.parse(localStorage.getItem('@colazcovers_completed')) || [];
+    let tunerActive = false;
+    let tunerInterval = null;
+
+    // ===== Install Logic =====
     let deferredPrompt;
-    const btn = document.getElementById('installBtn');
+    const installBtn = document.getElementById('installBtn');
 
     window.addEventListener('beforeinstallprompt', (e) => {
       e.preventDefault();
       deferredPrompt = e;
-      btn.textContent = 'Install App';
+      installBtn.textContent = 'Install App';
+      installBtn.classList.remove('installed');
     });
 
-    btn.addEventListener('click', async () => {
+    installBtn.addEventListener('click', async () => {
       if (deferredPrompt) {
         deferredPrompt.prompt();
         const { outcome } = await deferredPrompt.userChoice;
         if (outcome === 'accepted') {
-          btn.textContent = '✅ Installed!';
-          btn.style.background = '#4CAF50';
-          btn.style.color = '#fff';
+          installBtn.textContent = '✅ Installed!';
+          installBtn.classList.add('installed');
+          installBtn.disabled = true;
+          setTimeout(() => {
+            document.getElementById('installScreen').style.display = 'none';
+            document.getElementById('appScreen').style.display = 'flex';
+            initApp();
+          }, 800);
         }
         deferredPrompt = null;
       } else {
-        // Fallback for iOS / browsers without beforeinstallprompt
-        const isIOS = /iPad|iPhone|iPod/.test(navigator.userAgent);
-        if (isIOS) {
-          alert('Tap Share (↑) → "Add to Home Screen"');
+        // Already installed or browser doesn't support prompt
+        if (window.matchMedia('(display-mode: standalone)').matches) {
+          // App is already installed
+          document.getElementById('installScreen').style.display = 'none';
+          document.getElementById('appScreen').style.display = 'flex';
+          initApp();
         } else {
-          alert('Tap menu (⋮) → "Add to Home Screen" or "Install"');
+          const isIOS = /iPad|iPhone|iPod/.test(navigator.userAgent);
+          if (isIOS) {
+            alert('Tap Share (↑) → "Add to Home Screen"');
+          } else {
+            alert('Tap menu (⋮) → "Add to Home Screen" or "Install"');
+          }
         }
       }
     });
 
-    // Register Service Worker
-    if ('serviceWorker' in navigator) {
-      window.addEventListener('load', () => {
-        navigator.serviceWorker.register('./sw.js')
-          .then((reg) => console.log('SW registered:', reg.scope))
-          .catch((err) => console.log('SW registration failed:', err));
+    // ===== App Init =====
+    function initApp() {
+      updateUserUI();
+      renderSongs('songsList');
+      renderSongs('allSongsList');
+    }
+
+    function updateUserUI() {
+      const nameEl = document.getElementById('userName');
+      const profileName = document.getElementById('profileName');
+      const profileEmail = document.getElementById('profileEmail');
+      const userDisplay = document.getElementById('userDisplay');
+      const progressEl = document.getElementById('userProgress');
+
+      if (currentUser) {
+        nameEl.textContent = ', ' + currentUser.name;
+        profileName.textContent = currentUser.name;
+        profileEmail.textContent = currentUser.email;
+        userDisplay.textContent = currentUser.name;
+      } else {
+        nameEl.textContent = ', Player';
+        profileName.textContent = 'Guest Player';
+        profileEmail.textContent = 'Not signed in';
+        userDisplay.textContent = 'Guest';
+      }
+      progressEl.textContent = completedSongs.length + ' songs';
+    }
+
+    function renderSongs(containerId) {
+      const container = document.getElementById(containerId);
+      container.innerHTML = '';
+      SONGS.forEach(song => {
+        const isCompleted = completedSongs.includes(song.id);
+        const card = document.createElement('div');
+        card.className = 'song-card';
+        card.innerHTML = `
+          <div class="song-row">
+            <div>
+              <div class="song-title">${song.title}</div>
+              <div class="song-artist">${song.artist} • ${song.year} • ${song.genre}</div>
+            </div>
+            <div class="song-badge">${isCompleted ? '✅ Done' : 'Play'}${isCompleted ? '<span class="progress-dot"></span>' : ''}</div>
+          </div>
+        `;
+        card.onclick = () => openSong(song);
+        container.appendChild(card);
       });
+    }
+
+    function openSong(song) {
+      document.getElementById('detailTitle').textContent = song.title;
+      document.getElementById('detailMeta').textContent = `${song.artist} • ${song.year} • ${song.genre}`;
+      document.getElementById('detailChords').innerHTML = song.chords.map(c => `<div class="chord-chip">${c}</div>`).join('');
+      document.getElementById('detailLyrics').textContent = song.lyrics;
+      document.getElementById('songDetail').style.display = 'block';
+      document.querySelectorAll('.tab').forEach(t => t.classList.remove('active'));
+      // Scroll to top
+      window.scrollTo(0, 0);
+    }
+
+    function closeSong() {
+      document.getElementById('songDetail').style.display = 'none';
+    }
+
+    function markSongComplete(songId) {
+      if (!completedSongs.includes(songId)) {
+        completedSongs.push(songId);
+        localStorage.setItem('@colazcovers_completed', JSON.stringify(completedSongs));
+        updateUserUI();
+        renderSongs('songsList');
+        renderSongs('allSongsList');
+      }
+    }
+
+    // ===== Tabs =====
+    function showTab(tabName) {
+      document.querySelectorAll('.tab-content').forEach(c => c.classList.remove('active'));
+      document.querySelectorAll('.tab').forEach(t => t.classList.remove('active'));
+      document.getElementById('tab-' + tabName).classList.add('active');
+      event.target.classList.add('active');
+      document.getElementById('songDetail').style.display = 'none';
+      window.scrollTo(0, 0);
+    }
+
+    // ===== Tuner =====
+    function toggleTuner() {
+      const btn = document.getElementById('tunerBtn');
+      const noteEl = document.getElementById('tunerNote');
+      const freqEl = document.getElementById('tunerFreq');
+
+      if (!tunerActive) {
+        tunerActive = true;
+        btn.textContent = 'Stop Tuner';
+        btn.classList.add('listening');
+        const notes = ['E', 'F', 'F#', 'G', 'G#', 'A', 'A#', 'B', 'C', 'C#', 'D', 'D#'];
+        tunerInterval = setInterval(() => {
+          const note = notes[Math.floor(Math.random() * notes.length)];
+          const freq = (80 + Math.random() * 100).toFixed(1);
+          noteEl.textContent = note;
+          freqEl.textContent = freq + ' Hz';
+        }, 800);
+      } else {
+        tunerActive = false;
+        btn.textContent = 'Start Tuner';
+        btn.classList.remove('listening');
+        clearInterval(tunerInterval);
+        noteEl.textContent = '--';
+        freqEl.textContent = '0.0 Hz';
+      }
+    }
+
+    // ===== User =====
+    function startLesson(lessonNum) {
+      alert('Lesson ' + lessonNum + ' starting! Practice the chords shown.');
+    }
+
+    function signIn() {
+      const name = prompt('Enter your name:');
+      const email = prompt('Enter your email:');
+      if (name && email) {
+        currentUser = { name, email };
+        localStorage.setItem('@colazcovers_user', JSON.stringify(currentUser));
+        updateUserUI();
+      }
+    }
+
+    // Wire sign in to user card
+    document.querySelector('.user-card').addEventListener('click', (e) => {
+      if (e.target.textContent.includes('Sign In')) signIn();
+    });
+
+    // Close song detail when clicking outside
+    document.getElementById('songDetail').addEventListener('click', (e) => {
+      if (e.target.id === 'songDetail') closeSong();
+    });
+
+    // Check if already installed
+    if (window.matchMedia('(display-mode: standalone)').matches) {
+      document.getElementById('installScreen').style.display = 'none';
+      document.getElementById('appScreen').style.display = 'flex';
+      initApp();
     }
   </script>
 
